@@ -1,0 +1,3 @@
+# penguin-tensor: silence repeated statfs on unlabeled fs
+dontaudit surfaceflinger unlabeled:filesystem getattr;
+dontaudit mediaserver unlabeled:filesystem getattr;
