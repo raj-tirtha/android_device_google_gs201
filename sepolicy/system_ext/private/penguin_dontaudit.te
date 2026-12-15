@@ -1,0 +1,14 @@
+# Penguin Launcher (RAM in recents reads /proc/meminfo, works without zram)
+dontaudit platform_app sysfs_zram:dir search;
+
+# SystemUI prebuilt thermal probe on shade open (no feature depends on it)
+dontaudit platform_app sysfs_thermal:dir search;
+
+# SystemUI prop probes
+dontaudit platform_app bluetooth_lea_prop:file read;
+dontaudit platform_app usb_uvc_enabled_prop:file read;
+
+# QTI service lookups (absent on Pixel; drop once TARGET_DISABLE_QTI_HOOKS lands)
+dontaudit { appdomain system_server surfaceflinger cameraserver bootanim } default_android_service:service_manager find;
+dontaudit system_server default_android_service:service_manager add;
+dontaudit { appdomain system_server } default_android_hwservice:hwservice_manager find;
